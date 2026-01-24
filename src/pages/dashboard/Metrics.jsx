@@ -1,10 +1,22 @@
+// src/pages/dashboard/Metrics.jsx
+import TrafficComparisonChart from "./components/TrafficComparisonChart";
+import SocialEngagementChart from "./components/SocialEngagementChart";
+import SeoScoreChart from "./components/SeoScoreChart";
+import MarketShareChart from "./components/MarketShareChart";
+
 const Metrics = () => {
   return (
-    <div className="p-6">
-      <h2 className="text-2xl font-semibold mb-4">Metrics</h2>
-      <p className="text-gray-600">
-        Key performance indicators and metrics.
-      </p>
+    <div className="space-y-6">
+
+      <TrafficComparisonChart />
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <SocialEngagementChart />
+        <SeoScoreChart />
+      </div>
+
+      <MarketShareChart />
+
     </div>
   );
 };

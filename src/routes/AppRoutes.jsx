@@ -19,6 +19,12 @@ import CompetitorList from "../pages/competitors/CompetitorList";
 import CompetitorDetails from "../pages/competitors/CompetitorDetails";
 import Compare from "../pages/competitors/Compare";
 
+import Analysis from "../pages/analysis/Analysis";
+import Comparison from "../pages/analysis/Comparison"
+import AnalysisMetrics from "../pages/analysis/AnalysisMetrics"
+import AnalysisOverview from "../pages/analysis/AnalysisOverview"
+import Trends from "../pages/analysis/Trends"
+
 import Reports from "../pages/reports/Reports";
 
 /* ---------------- Protected Route Wrapper ---------------- */
@@ -68,6 +74,12 @@ const AppRoutes = () => {
           <Route path="/competitors" element={<CompetitorList />} />
           <Route path="/competitors/:id" element={<CompetitorDetails />} />
           <Route path="/competitors/compare" element={<Compare />} />
+
+          <Route path="/analysis" element={<Analysis />} />
+          <Route path="/analysis/analysisoverview" element={<AnalysisOverview />} />
+          <Route path="/analysis/analysismetrics" element={<AnalysisMetrics />} />
+          <Route path="/analysis/comparison" element={<Comparison />} />
+          <Route path="/analysis/trends" element={<Trends />} />
 
           <Route path="/reports" element={<Reports />} />
 
