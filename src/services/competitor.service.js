@@ -1,5 +1,23 @@
-import api from "./api";
+import axios from "axios";
 
-export const getCompetitors = () => api.get("/competitors");
-export const createCompetitor = (data) => api.post("/competitors", data);
-export const deleteCompetitor = (id) => api.delete(`/competitors/${id}`);
+const api = axios.create({
+  baseURL: "http://localhost:5000/api/competitors",
+});
+
+// 🔑 THIS is what you were missing
+api.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem("token");
+
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+
+export const getCompetitors = () => api.get("/");
+export const createCompetitor = (data) => api.post("/", data);
+export const deleteCompetitor = (id) => api.delete(`/${id}`);

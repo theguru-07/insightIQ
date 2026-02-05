@@ -10,8 +10,23 @@ export default function Competitors() {
   const [name, setName] = useState("");
 
   const loadCompetitors = async () => {
-    const res = await getCompetitors();
-    setCompetitors(res.data);
+    try {
+      const res = await getCompetitors();
+
+      console.log("Competitors API response:", res.data);
+
+      // Support both backend response shapes:
+      // - array: res.data
+      // - object: { competitors: [...] }
+      if (Array.isArray(res.data)) {
+        setCompetitors(res.data);
+      } else {
+        setCompetitors(res.data.competitors || []);
+      }
+    } catch (error) {
+      console.error("Failed to load competitors:", error);
+      setCompetitors([]);
+    }
   };
 
   useEffect(() => {
@@ -19,7 +34,8 @@ export default function Competitors() {
   }, []);
 
   const handleAdd = async () => {
-    if (!name) return;
+    if (!name.trim()) return;
+
     await createCompetitor({ name });
     setName("");
     loadCompetitors();
@@ -50,20 +66,21 @@ export default function Competitors() {
       </div>
 
       <ul className="space-y-3">
-        {competitors.map((c) => (
-          <li
-            key={c._id}
-            className="border p-3 flex justify-between rounded"
-          >
-            <span>{c.name}</span>
-            <button
-              onClick={() => handleDelete(c._id)}
-              className="text-red-500"
+        {Array.isArray(competitors) &&
+          competitors.map((c) => (
+            <li
+              key={c._id}
+              className="border p-3 flex justify-between rounded"
             >
-              Delete
-            </button>
-          </li>
-        ))}
+              <span>{c.name}</span>
+              <button
+                onClick={() => handleDelete(c._id)}
+                className="text-red-500"
+              >
+                Delete
+              </button>
+            </li>
+          ))}
       </ul>
     </div>
   );
